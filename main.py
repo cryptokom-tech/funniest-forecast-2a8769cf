@@ -1,26 +1,20 @@
-"""Entry for the make.fun bounty 'Funniest Forecast for a City That Isn't'.
+"""Write the single-line Galehaven forecast entry to /output/entry.txt."""
 
-Writes one weather-forecast line (at most 120 characters) for the invented
-city of Galehaven to /output/entry.txt. Standard library only, no network,
-fully deterministic: every run writes exactly the same bytes.
-"""
+from pathlib import Path
 
-import os
-
-LINE = (
-    "Galehaven: gusts to 80 mph today; hats depart on time, "
-    "Mrs. Pell's due back Thursday."
-)
+# The exact entry line; written with no trailing newline.
+FORECAST_LINE = "Galehaven: gusts to 80 mph today; hats depart on time, Mrs. Pell's due back Thursday."
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main() -> None:
-    assert 1 <= len(LINE) <= 120, len(LINE)
-    assert LINE.strip() == LINE and "\n" not in LINE
-    out_dir = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as fh:
-        fh.write(LINE)
+def write_entry():
+    """Create the output directory if needed and write the entry line."""
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(FORECAST_LINE, encoding="utf-8")
+
+
+def main():
+    write_entry()
 
 
 if __name__ == "__main__":
